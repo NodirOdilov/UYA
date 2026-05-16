@@ -1,0 +1,29 @@
+{
+  "name": "uya",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Uya Platform v3.0 — enterprise: web, API, Telegram Bot, Mobile",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NodirOdilov/Uya.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NodirOdilov/Uya/issues"
+  },
+  "homepage": "https://github.com/NodirOdilov/Uya#readme",
+  "scripts": {
+    "dev:frontend": "npx serve frontend",
+    "dev:backend": "powershell -File tools/run-backend.ps1",
+    "dev:telegram": "cd telegram-bot && python -m bot",
+    "dev:mobile": "cd mobile && npm start",
+    "build:phone-bundle": "esbuild tools/phone/phone-format-bundle-entry.js --bundle --outfile=frontend/assets/js/phone-as-you-type.bundle.js --format=iife --platform=browser",
+    "rename-folder": "powershell -File tools/rename-folder-to-uya.ps1",
+    "seed:generate": "node tools/seed/generate-seed-data.mjs",
+    "extract:countries": "node tools/phone/extract-countries.mjs",
+    "build:phone-country-locales": "node tools/phone/build-phone-country-locales.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "libphonenumber-js": "^1.11.14"
+  }
+}

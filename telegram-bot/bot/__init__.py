@@ -1,0 +1,1 @@
+"""Uya Telegram Bot package."""

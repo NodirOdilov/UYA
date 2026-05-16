@@ -1,0 +1,33 @@
+node_modules
+.vercel
+*.log
+.env*.local
+.DS_Store
+
+# Python / Django
+backend/.env
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dev tooling artefacts (regeneratable)
+tools/phone/_countries_extract.json
+tools/phone/_phone_country_generated.json
+
+# Telegram Bot
+telegram-bot/.env
+telegram-bot/.venv/
+
+# Mobile (Expo)
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/.env

@@ -1,0 +1,11 @@
+node_modules
+.vercel
+*.log
+.env*.local
+.DS_Store
+backend
+tools
+docker-compose.yml
+package.json
+package-lock.json
+VERSION

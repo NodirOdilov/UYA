@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uya - Maklersiz Uy Topish</title>
+  <meta name="uya-version" content="2.3.0">
+  <meta name="description" content="O'zbekistonda maklersiz kvartira ijarasi va sotish platformasi.">
+  <meta name="keywords" content="kvartira,ijara,sotish,Toshkent,uy,ko'chmas mulk,maklersiz,arenda,xonadon,Uzbekistan">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 28'><rect width='52' height='28' rx='10' fill='%232d9d8f'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='800' font-size='12'>Uya</text></svg>">
+</head>
+<body data-page="index">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Uya">
+        <div class="logo-icon">Uya<div class="logo-dot"></div></div>
+      </a>
+      <div class="nav-links">
+
+        <a href="search.html?type=rent" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> <span data-i18n="nav.rent">Ijara</span></a>
+        <a href="search.html?type=buy" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span data-i18n="nav.buy">Sotib olish</span></a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <button class="icon-btn" data-i18n-aria="aria.search" aria-label="Qidirish" onclick="toggleSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <div class="nav-search-input"><input type="text" data-i18n-placeholder="nav.search_placeholder" placeholder="Qidirish..." onkeydown="if(event.key==='Enter')window.location.href='search.html'"><button class="search-go" onclick="window.location.href='search.html'"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="search-close" onclick="closeSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+        </div>
+        <div class="lang-switcher">
+          <button class="icon-btn" onclick="toggleLangMenu()" data-i18n-aria="aria.language" aria-label="Til"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></button>
+          <div class="lang-menu" id="lang-menu">
+            <button type="button" class="lang-option active" data-lang="uz"><img src="https://flagcdn.com/w80/uz.png" alt="UZ" class="lang-flag"><span data-i18n="common.lang_uz">O'zbekcha</span></button>
+            <button type="button" class="lang-option" data-lang="ru"><img src="https://flagcdn.com/w80/ru.png" alt="RU" class="lang-flag"><span data-i18n="common.lang_ru">Русский</span></button>
+            <button type="button" class="lang-option" data-lang="en"><img src="https://flagcdn.com/w80/gb.png" alt="EN" class="lang-flag"><span data-i18n="common.lang_en">English</span></button>
+          </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" data-i18n-aria="aria.theme" aria-label="Theme"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="auth.html" class="btn btn-secondary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> <span data-i18n="nav.login">Kirish</span></a>
+        <a href="submit.html" class="btn btn-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span data-i18n="nav.post">E'lon berish</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80" alt="Modern apartment">
+    </div>
+
+    <!-- Floating cards -->
+    <div class="float-card float-card-left">
+      <div class="fc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div><div id="index-hero-stat-listings" class="fc-num" data-count="13" data-suffix="">0</div><div class="fc-label" data-i18n="index.fc_listings">Faol e'lonlar</div></div>
+    </div>
+    <div class="float-card float-card-right">
+      <div class="fc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div><div id="index-hero-stat-users" class="fc-num" data-count="2375" data-suffix="">0</div><div class="fc-label" data-i18n="index.fc_users">Mamnun foydalanuvchilar</div></div>
+    </div>
+
+    <!-- Rating card -->
+    <div class="float-rating">
+      <div class="avatar-stack"><span></span><span></span><span></span><span></span></div>
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <span class="rating-text"><span data-count="4.9" data-decimal="1" data-suffix="">0</span> <span data-i18n="index.rating">o'rtacha reyting</span></span>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <h1><span class="accent" data-i18n="index.hero_accent">Ishonchli</span> <span class="flip-container"><span class="flip-words"><span class="flip-word" data-i18n="index.flip_1">uy</span><span class="flip-word" data-i18n="index.flip_2">tanlov</span><span class="flip-word" data-i18n="index.flip_3">kelajak</span><span class="flip-word" data-i18n="index.flip_4">hayot</span></span></span></h1>
+      <div class="hero-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+      <p class="hero-subtitle" data-i18n="index.hero_sub">Maklersiz, tekshirilgan e'lonlar va aqlli tavsiyalar bilan bevosita uy egasi bilan bog'laning</p>
+      <div class="hero-badges">
+        <span class="hero-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> <span data-i18n="index.badge_free">Bepul</span></span>
+        <span class="hero-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> <span data-i18n="index.badge_no_broker">Maklersiz</span></span>
+        <span class="hero-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> <span data-i18n="index.badge_verified">Tasdiqlangan</span></span>
+      </div>
+
+      <!-- Search card -->
+      <div class="search-card">
+        <div class="search-card-header">
+          <span class="live"><span class="dot"></span> <span data-i18n="index.search_live">Jonli qidiruv</span></span>
+          <span class="count" id="index-hero-search-count">—</span>
+        </div>
+        <div class="search-fields">
+          <div class="search-field">
+            <label><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="index.lbl_location">JOYLASHUV</span></label>
+            <input type="text" data-i18n-placeholder="index.ph_district" placeholder="Tuman kiriting...">
+          </div>
+          <div class="search-field">
+            <label><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg> <span data-i18n="index.lbl_type">UY TURI</span></label>
+            <select><option data-i18n="index.opt_select">Tanlang</option><option data-i18n="index.type_apartment">Kvartira</option><option data-i18n="index.type_house">Uy</option><option data-i18n="index.type_studio">Studiya</option><option data-i18n="index.type_room">Xona</option></select>
+          </div>
+          <div class="search-field">
+            <label><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="index.lbl_purpose">MAQSAD</span></label>
+            <select><option data-i18n="index.pur_any">Ijara / Sotib olish</option><option data-i18n="index.pur_rent">Ijara</option><option data-i18n="index.pur_buy">Sotib olish</option></select>
+          </div>
+          <div class="search-field">
+            <a href="search.html" class="btn btn-primary search-btn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> <span data-i18n="index.btn_search">Qidirish</span></a>
+          </div>
+        </div>
+        <div class="quick-filters">
+          <span class="label" data-i18n="index.quick_filter">Tez filtr:</span>
+          <button type="button" class="qf-pill" onclick="this.classList.toggle('active')" data-i18n="index.qf_furnished">Mebellangan</button>
+          <button type="button" class="qf-pill" onclick="this.classList.toggle('active')" data-i18n="index.qf_euro">Evro ta'mir</button>
+          <button type="button" class="qf-pill" onclick="this.classList.toggle('active')" data-i18n="index.qf_metro">Metro yaqin</button>
+          <button type="button" class="qf-pill" onclick="this.classList.toggle('active')" data-i18n="index.qf_parking">Parkovka</button>
+        </div>
+      </div>
+
+      <!-- Hero actions below search -->
+      <div class="hero-actions">
+        <a href="search.html?view=map" class="btn-dark"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="index.map_view">Xaritada ko'rish</span></a>
+        <a href="submit.html" class="link-arrow"><span data-i18n="index.link_post">E'lon joylashtirish</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured listings (filled from data/seed-listings.json via js/index-page.js) -->
+  <section class="section" style="padding-top:8px;">
+    <div class="section-inner">
+      <div class="featured-head" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;">
+        <div>
+          <h2 style="margin:0 0 8px;font-size:1.35rem;" data-i18n="index.featured_title">So'nggi e'lonlar</h2>
+          <p style="margin:0;color:var(--muted-fg);font-size:0.95rem;max-width:520px;" data-i18n="index.featured_desc">Demo katalogdan tanlangan e'lonlar</p>
+        </div>
+        <a href="search.html" class="btn btn-outline btn-sm" data-i18n="index.featured_more">Barchasini ko'rish</a>
+      </div>
+      <div id="index-featured-grid" class="skeleton-grid">
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div></div>
+      </div>
+      <div id="index-featured-empty" class="empty-state" style="display:none;">
+        <h3></h3>
+        <p></p>
+        <a href="search.html" class="btn btn-primary" style="margin-top:16px;" data-i18n="index.featured_more">Barchasini ko'rish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEGA Uya -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 data-i18n="index.why_title">Nega Uya?</h2>
+        <p data-i18n="index.why_desc">Uy qidirishning kelajagini biz bilan his qiling. Innovatsion xususiyatlar orqali o'z uyingizni oson va xavfsiz toping.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="index.feat1_t">AI tekshiruvi</h3><p data-i18n="index.feat1_d">Barcha e'lonlar AI tizimimiz tomonidan tekshiriladi va firibgarlikning oldini oladi.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3 data-i18n="index.feat2_t">Aqlli qidiruv</h3><p data-i18n="index.feat2_d">Sizning xohishlaringizga mos uylarni AI yordamida tez toping.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><h3 data-i18n="index.feat3_t">Bevosita aloqa</h3><p data-i18n="index.feat3_d">Uy egasi bilan maklersiz to'g'ridan-to'g'ri bog'laning va muloqot qiling.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div><h3 data-i18n="index.feat4_t">Tezkor bildirishnomalar</h3><p data-i18n="index.feat4_d">Yangi e'lonlar chiqishi bilanoq darhol xabardor bo'ling.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></div><h3 data-i18n="index.feat5_t">Sifat nazorati</h3><p data-i18n="index.feat5_d">Barcha e'lonlar aniq ma'lumot va rasmlar uchun tekshiruvdan o'tadi.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3 data-i18n="index.feat6_t">Ishonchli jamoa</h3><p data-i18n="index.feat6_d">Minglab mamnun foydalanuvchilar bizning platformamiz orqali uy topishdi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QANDAY ISHLAYDI -->
+  <section class="section" style="background:var(--secondary);">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 data-i18n="index.how_title">Qanday ishlaydi</h2>
+        <p data-i18n="index.how_desc">Qidiruvdan ko'chib o'tishgacha - oddiy va qulay</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></div><h3 data-i18n="index.step1_t">Xohishingizni ayting</h3><p data-i18n="index.step1_d">Afzalliklaringiz va byudjetingizni kiriting. AI sizni yaxshiroq moslashtrish uchun turmush tarzingizni tushunadi.</p></div>
+        <div class="step-card"><div class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></div><h3 data-i18n="index.step2_t">Tanlangan mosliklar</h3><p data-i18n="index.step2_d">Boy ma'lumotlar, mahalla haqida ma'lumot va virtual turlar bilan tasdiqlangan ro'yxatlarni ko'rib chiqing.</p></div>
+        <div class="step-card"><div class="step-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></div><h3 data-i18n="index.step3_t">Ko'ring va yakunlang</h3><p data-i18n="index.step3_d">Turlarni bron qiling, variantlarni solishtiring va shaffof yo'l-yo'riq bilan ishonch bilan ko'ching.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOYDALANUVCHILAR FIKRI -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 data-i18n="index.testi_title">Foydalanuvchilar fikri</h2>
+        <p data-i18n="index.testi_desc">Biz bilan uy topgan odamlarning haqiqiy hikoyalari</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="t-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="t-title" data-i18n="index.testi1_title">Qidiruvdan kalitlargacha silliq</div>
+          <p class="t-text" data-i18n="index.testi_quote">"Bir haftadan kamroq vaqtda sevgan joyimni topdim. Sayohat qilish oson va shaffof edi."</p>
+          <div class="t-author" data-i18n="index.testi_author">— Tasdiqlangan foydalanuvchi</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="t-title" data-i18n="index.testi2_title">Spamsiz eng yaxshi ro'yxatlar</div>
+          <p class="t-text" data-i18n="index.testi_quote">"Bir haftadan kamroq vaqtda sevgan joyimni topdim. Sayohat qilish oson va shaffof edi."</p>
+          <div class="t-author" data-i18n="index.testi_author">— Tasdiqlangan foydalanuvchi</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="t-title" data-i18n="index.testi3_title">AI mening xohishimni tushundi</div>
+          <p class="t-text" data-i18n="index.testi_quote">"Bir haftadan kamroq vaqtda sevgan joyimni topdim. Sayohat qilish oson va shaffof edi."</p>
+          <div class="t-author" data-i18n="index.testi_author">— Tasdiqlangan foydalanuvchi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="section" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="partners-bar">
+        <div class="partners-text">
+          <h3 data-i18n="index.partners_title">Yetakchi quruvchilar va agentliklar ishonadi</h3>
+          <p data-i18n="index.partners_desc">Biz faqat tasdiqlangan, obro'li provayderlar bilan hamkorlik qilamiz</p>
+        </div>
+        <div class="partners-logos">
+          <span class="partner-name">Aurum</span>
+          <span class="partner-name">Vertex</span>
+          <span class="partner-name">Skyline</span>
+          <span class="partner-name">Harbor</span>
+          <span class="partner-name">Nova</span>
+          <span class="partner-name">Atlas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a href="index.html" class="bn-item active"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="bn.home">Bosh</span></a>
+      <a href="search.html" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span data-i18n="bn.search">Qidirish</span></a>
+      <a href="submit.html" class="bn-item plus-btn"><div class="plus-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div></a>
+      <a href="profile.html#saved" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span data-i18n="bn.saved">Saqlangan</span></a>
+      <a href="auth.html" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="bn.profile">Profil</span></a>
+    </div>
+  </nav>
+
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/uya-platform.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-footer.js"></script>
+  <script src="assets/js/index-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Uya Platform CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Установка зависимостей
+        run: pip install -r requirements.txt
+      - name: Проверка Django
+        env:
+          SECRET_KEY: ci-test-secret-key
+          DEBUG: "True"
+        run: python manage.py check
+      - name: Миграции (dry-run)
+        env:
+          SECRET_KEY: ci-test-secret-key
+        run: python manage.py migrate --plan
+
+  telegram-bot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: telegram-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Синтаксис модулей бота
+        run: pip install -r requirements.txt && python -m compileall bot
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Проверка TypeScript
+        run: npm install && npx tsc --noEmit

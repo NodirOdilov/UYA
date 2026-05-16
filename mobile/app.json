@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Uya",
+    "slug": "uya-mobile",
+    "version": "2.3.0",
+    "orientation": "portrait",
+    "scheme": "uya",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#2d9d8f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.uya.mobile"
+    },
+    "android": {
+      "package": "uz.uya.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiBaseUrl": "http://127.0.0.1:8000",
+      "apiPrefix": "/api/v1"
+    }
+  }
+}

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E'lon - Uya</title>
+  <meta name="description" content="Ko'chmas mulk e'loni">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 28'><rect width='52' height='28' rx='10' fill='%232d9d8f'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='800' font-size='12'>Uya</text></svg>">
+  <style>
+    .listing-page{max-width:900px;margin:0 auto;padding:24px 24px 100px;}
+    .listing-back{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted-fg);margin-bottom:20px;transition:color .2s;}
+    .listing-back:hover{color:var(--fg);}
+    .listing-back svg{width:18px;height:18px;}
+
+    /* Gallery placeholder */
+    .listing-gallery{border-radius:var(--r-xl);overflow:hidden;margin-bottom:24px;background:var(--muted);aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;color:var(--muted-fg);position:relative;}
+    .listing-gallery svg{width:48px;height:48px;opacity:.4;}
+    .listing-gallery-badge{position:absolute;top:16px;left:16px;display:flex;gap:8px;}
+    .listing-gallery-badge span{padding:5px 12px;border-radius:var(--r-full);font-size:12px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+    .lg-type{background:rgba(45,157,143,.85);color:#fff;}
+    .lg-status{background:rgba(255,255,255,.9);color:var(--fg);}
+
+    /* Listing header */
+    .listing-header{margin-bottom:24px;}
+    .listing-title{font-size:24px;font-weight:800;margin-bottom:8px;}
+    .listing-location{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted-fg);margin-bottom:12px;}
+    .listing-location svg{width:16px;height:16px;color:var(--primary);}
+    .listing-price-row{display:flex;align-items:baseline;gap:8px;}
+    .listing-price{font-size:28px;font-weight:800;color:var(--primary);}
+    .listing-price-suffix{font-size:14px;color:var(--muted-fg);}
+
+    /* Quick stats */
+    .listing-quick{display:flex;gap:24px;padding:20px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin-bottom:24px;}
+    .lq-item{display:flex;align-items:center;gap:8px;}
+    .lq-icon{width:36px;height:36px;border-radius:var(--r-md);background:var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted-fg);}
+    .lq-icon svg{width:16px;height:16px;}
+    .lq-label{font-size:11px;color:var(--muted-fg);}
+    .lq-value{font-size:14px;font-weight:600;}
+
+    /* Sections */
+    .listing-section{margin-bottom:28px;}
+    .listing-section h3{font-size:17px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .listing-section h3 svg{width:18px;height:18px;color:var(--primary);}
+    .listing-desc{font-size:14px;color:var(--muted-fg);line-height:1.7;}
+    .listing-amenities{display:flex;flex-wrap:wrap;gap:8px;}
+    .listing-amenity{padding:6px 14px;border:1px solid var(--border);border-radius:var(--r-full);font-size:13px;color:var(--fg);background:var(--card);}
+
+    /* Owner card */
+    .owner-card{background:var(--card);border:1px solid var(--border-light);border-radius:var(--r-xl);padding:24px;box-shadow:var(--shadow-sm);}
+    .owner-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+    .owner-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#22c997);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+    .owner-name{font-size:16px;font-weight:600;}
+    .owner-joined{font-size:12px;color:var(--muted-fg);}
+    .owner-actions{display:flex;gap:10px;}
+    .owner-actions .btn{flex:1;}
+
+    /* Actions bar */
+    .listing-actions{display:flex;gap:10px;margin-bottom:24px;}
+
+    /* Edit form */
+    .edit-form{display:none;}
+    .edit-form.active{display:block;}
+    .edit-card{background:var(--card);border:1px solid var(--border-light);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow-sm);margin-bottom:20px;}
+    .edit-card h3{font-size:17px;font-weight:700;margin-bottom:16px;}
+    .edit-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+    /* View content */
+    .view-content{display:block;}
+    .view-content.hidden{display:none;}
+
+    /* Stats bar */
+    .listing-stats-bar{display:flex;gap:24px;padding:16px 20px;background:var(--card);border:1px solid var(--border-light);border-radius:var(--r-lg);margin-bottom:24px;}
+    .ls-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted-fg);}
+    .ls-item svg{width:14px;height:14px;}
+    .ls-item strong{color:var(--fg);font-weight:600;}
+
+    @media(max-width:768px){
+      .listing-quick{flex-wrap:wrap;gap:16px;}
+      .edit-row{grid-template-columns:1fr;}
+      .listing-actions{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body data-page="listing">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Uya">
+        <div class="logo-icon">Uya<div class="logo-dot"></div></div>
+      </a>
+      <div class="nav-links">
+        <a href="search.html?type=rent" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> <span data-i18n="nav.rent">Ijara</span></a>
+        <a href="search.html?type=buy" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span data-i18n="nav.buy">Sotib olish</span></a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <button class="icon-btn" data-i18n-aria="aria.search" aria-label="Qidirish" onclick="toggleSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <div class="nav-search-input"><input type="text" data-i18n-placeholder="nav.search_placeholder" placeholder="Qidirish..." onkeydown="if(event.key==='Enter')window.location.href='search.html'"><button class="search-go" onclick="window.location.href='search.html'"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="search-close" onclick="closeSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+        </div>
+        <div class="lang-switcher">
+          <button class="icon-btn" onclick="toggleLangMenu()" data-i18n-aria="aria.language" aria-label="Til"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></button>
+          <div class="lang-menu" id="lang-menu">
+            <button type="button" class="lang-option active" data-lang="uz"><img src="https://flagcdn.com/w80/uz.png" alt="UZ" class="lang-flag"><span data-i18n="common.lang_uz">O'zbekcha</span></button>
+            <button type="button" class="lang-option" data-lang="ru"><img src="https://flagcdn.com/w80/ru.png" alt="RU" class="lang-flag"><span data-i18n="common.lang_ru">Русский</span></button>
+            <button type="button" class="lang-option" data-lang="en"><img src="https://flagcdn.com/w80/gb.png" alt="EN" class="lang-flag"><span data-i18n="common.lang_en">English</span></button>
+          </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" data-i18n-aria="aria.theme" aria-label="Theme"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="auth.html" class="btn btn-secondary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> <span data-i18n="nav.login">Kirish</span></a>
+        <a href="submit.html" class="btn btn-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span data-i18n="nav.post">E'lon berish</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="listing-page" id="listing-page"></div>
+
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/uya-platform.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-footer.js"></script>
+  <script>
+  function __(k) {
+    return (window.UyaI18n && UyaI18n.t) ? UyaI18n.t(k) : k;
+  }
+
+  function listingPageNotFoundHtml() {
+    return '<div class="empty-state"><h3>' + __('listing.not_found') + '</h3><p>' + __('listing.not_found_desc') + '</p><a href="search.html" class="btn btn-primary">' + __('search.title') + '</a></div>';
+  }
+
+  function renderListingPage() {
+    var params = new URLSearchParams(window.location.search);
+    var listingId = parseInt(params.get('id'), 10);
+    var isEdit = params.get('edit') === 'true';
+    var user = getCurrentUser();
+
+    if (!listingId || isNaN(listingId)) {
+      document.getElementById('listing-page').innerHTML = listingPageNotFoundHtml();
+      return;
+    }
+
+    function paintFromApi(data) {
+      var listing = window.UyaPlatform.normalizeListing(data);
+      var fromUser = window.UyaPlatform.currentUserOwnsListing(listing);
+      var owner = listing.owner || {};
+      var ctxUser = fromUser && user
+        ? user
+        : {
+            name: owner.first_name || 'Uya',
+            surname: owner.last_name || '',
+            joinDate: (owner.date_joined || '2024-06-15').slice(0, 10),
+            email: owner.email || '',
+          };
+      paintListingPage(listing, ctxUser, fromUser, fromUser && isEdit);
+    }
+
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.listing(listingId)
+        .then(paintFromApi)
+        .catch(function () {
+          document.getElementById('listing-page').innerHTML = listingPageNotFoundHtml();
+        });
+      return;
+    }
+
+    var listing = null;
+    if (user && user.listings) {
+      listing = user.listings.find(function (l) { return l.id === listingId; });
+    }
+
+    if (listing) {
+      paintListingPage(listing, user, true, isEdit);
+      return;
+    }
+
+    fetch(new URL('data/seed-listings.json', window.location.href).href)
+      .then(function (r) {
+        if (!r.ok) throw new Error('fetch');
+        return r.json();
+      })
+      .then(function (rows) {
+        var catalog = rows.find(function (l) { return l.id === listingId; });
+        var demo = typeof defaultUser !== 'undefined' ? defaultUser : { name: 'Uya', surname: 'UZ', joinDate: '2024-06-15', email: 'info@uya.uz' };
+        paintListingPage(catalog, demo, false, false);
+      })
+      .catch(function () {
+        document.getElementById('listing-page').innerHTML = listingPageNotFoundHtml();
+      });
+  }
+
+  function paintListingPage(listing, ctxUser, fromUser, isEdit) {
+    if (!listing) {
+      document.getElementById('listing-page').innerHTML = listingPageNotFoundHtml();
+      return;
+    }
+    if (!fromUser) isEdit = false;
+
+    document.title = listing.title + ' — Uya';
+    var purposeText = __(listing.purpose === 'ijara' ? 'listing.purpose_rent' : 'listing.purpose_sale');
+    var purposeSuffix = listing.purpose === 'ijara' ? __('common.per_month') : '';
+    var statusText = listing.status === 'active' ? __('listing.status_active') : listing.status === 'review' ? __('listing.status_review') : __('listing.status_expired');
+    var statusClass = listing.status === 'active' ? 'background:var(--success);color:#fff;' : listing.status === 'review' ? 'background:var(--warning);color:#fff;' : 'background:var(--destructive);color:#fff;';
+    var initials = (((ctxUser.name && ctxUser.name[0]) ? ctxUser.name[0] : 'U') + ((ctxUser.surname && ctxUser.surname[0]) ? ctxUser.surname[0] : '')).toUpperCase();
+
+    // Build select options
+    var viloyatList = Object.keys(tumanlar);
+    var viloyatOptions = '<option value="">' + __('listing.province_ph') + '</option>' + viloyatList.map(function(v){return '<option'+(listing.province===v?' selected':'')+'>'+v+'</option>';}).join('');
+    var currentTumanlar = tumanlar[listing.province] || [];
+    var tumanOptions = '<option value="">' + __('listing.district_ph') + '</option>' + currentTumanlar.map(function(t){return '<option'+(listing.district===t?' selected':'')+'>'+t+'</option>';}).join('');
+    var metroStations = ['','Olmazor','Pushkin','Hamid Olimjon','Buyuk Ipak Yo\'li','Paxtakor','Oybek','Amir Temur Xiyoboni','Kosmonavtlar','Minor','Milliy Bog\'','Novza','Mirzo Ulug\'bek','Chilonzor','Beruniy','Tinchlik','Chorsu','Gafur Gulom','Mustaqillik Maydoni','Do\'stlik','Bodomzor','Shahriston','Yunusobod','Ming O\'rik','Abdulla Qodiriy','Turkiston','Oloy Bozori','Sergeli 1','Sergeli 2','Sergeli 3'];
+    var metroOptions = '<option value="">' + __('listing.metro_ph') + '</option>' + metroStations.filter(function(m){return m;}).map(function(m){return '<option'+(listing.metro===m?' selected':'')+'>'+m+'</option>';}).join('');
+
+    var conditionNames = {euro: __('submit.cond_euro'), good: __('submit.cond_good'), average: __('submit.cond_avg'), needs_repair: __('submit.cond_needs')};
+    var furnitureNames = {furnished: __('submit.furn_full'), partial: __('submit.furn_partial'), empty: __('submit.furn_empty')};
+    var audienceNames = {family: __('submit.aud_family'), men: __('submit.aud_men'), women: __('submit.aud_women'), anyone: __('submit.aud_all')};
+    var typeNames = {kvartira: __('index.type_apartment'), uy: __('index.type_house'), studiya: __('index.type_studio'), xona: __('index.type_room')};
+    var floorText = listing.floor + (listing.maxFloor ? '/' + listing.maxFloor : '');
+
+    // Format owner join date in current locale (e.g. "Iyun 2024" / "Июнь 2024" / "June 2024")
+    var ownerJoinText = '';
+    try {
+      var jd = new Date(ctxUser.joinDate || '2024-06-15');
+      var ln = (window.UyaI18n && UyaI18n.getLang && UyaI18n.getLang()) || 'uz';
+      var locFmt = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' }[ln] || 'uz-UZ';
+      ownerJoinText = new Intl.DateTimeFormat(locFmt, { month: 'long', year: 'numeric' }).format(jd);
+    } catch (eDate) { ownerJoinText = ''; }
+    var allAmenities =['Konditsioner','Internet / Wi-Fi','Kir yuvish mashinasi','Muzlatgich','Televizor','Issiq suv','Gazplita','Balkon','Lift','Parkovka','Xavfsizlik kamerasi','Domofon','Isitish tizimi','Elektr plita','Mikroto\'lqinli pech','Changyutgich','Idish yuvish mashinasi','Suv filtri','Vanna','Dush kabina','Shkaf','Oshxona mebeli','Divan','Stol va stullar','Yotoq kravat','Uy hayvonlariga ruxsat','Bolalar uchun joy','Generator','Signalizatsiya','Temir eshik','Hovuz','Sauna','Sport zali','O\'yin maydoni','Bog\' / Hovli'];
+    var allNearby = ['Supermarket','Dorixona','Maktab','Shifoxona','Park','Sport zali','Restoran','Bank','Masjid','Bozor','Kutubxona','Klinika','Bog\'cha','Bekat','Metro','Universitet','Avtoturargoh'];
+
+    var LISTING_PAGE_FALLBACK_IMG = 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80';
+    var rawPhoto = listing.imageUrl && String(listing.imageUrl).trim();
+    var photoSrc = rawPhoto ? String(listing.imageUrl).replace(/"/g, '') : LISTING_PAGE_FALLBACK_IMG;
+    var galleryInner =
+      '<img src="' +
+      photoSrc +
+      '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src=\'' +
+      LISTING_PAGE_FALLBACK_IMG +
+      '\'">';
+
+    var ownerBar = fromUser
+      ? '<a href="listing.html?id=' + listing.id + '&edit=true" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg> ' + __('profile.edit') + '</a>' +
+        '<button class="btn btn-outline btn-sm" onclick="deleteListing(' + listing.id + ')" style="color:var(--destructive);border-color:rgba(239,68,68,.2);"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> ' + __('profile.delete') + '</button>'
+      : '';
+
+    var html =
+      '<a href="' + (fromUser ? 'profile.html#listings' : 'search.html') + '" class="listing-back"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> ' + (fromUser ? __('listing.back_listings') : __('search.title')) + '</a>' +
+
+      // Gallery
+      '<div class="listing-gallery">' + galleryInner +
+      '<div class="listing-gallery-badge"><span class="lg-type">' + purposeText + '</span><span class="lg-status" style="' + statusClass + '">' + statusText + '</span></div></div>' +
+
+      // Actions bar (owner tools only when fromUser)
+      '<div class="listing-actions">' +
+      ownerBar +
+      '<div style="flex:1;"></div>' +
+      '<div class="listing-stats-bar" style="margin:0;padding:10px 16px;gap:16px;">' +
+      '<span class="ls-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> <strong>' + listing.views + '</strong> ' + __('common.views') + '</span>' +
+      '<span class="ls-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> ' + listing.date + '</span>' +
+      '</div></div>' +
+
+      // === VIEW CONTENT ===
+      '<div class="view-content' + (isEdit ? ' hidden' : '') + '" id="view-content">' +
+
+      '<div class="listing-header">' +
+      '<div class="listing-title">' + listing.title + '</div>' +
+      '<div class="listing-location"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> ' + (listing.address || listing.district) + (listing.landmark ? ' &middot; ' + listing.landmark : '') + '</div>' +
+      '<div class="listing-price-row"><span class="listing-price">' + listing.price + ' ' + listing.currency + '</span><span class="listing-price-suffix">' + purposeSuffix + '</span></div></div>' +
+
+      '<div class="listing-quick">' +
+      '<div class="lq-item"><div class="lq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></div><div><div class="lq-label">' + __('listing.lq_rooms') + '</div><div class="lq-value">' + listing.rooms + '</div></div></div>' +
+      '<div class="lq-item"><div class="lq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></div><div><div class="lq-label">' + __('listing.lq_area') + '</div><div class="lq-value">' + listing.area + ' m\u00b2</div></div></div>' +
+      '<div class="lq-item"><div class="lq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg></div><div><div class="lq-label">' + __('listing.lq_floor') + '</div><div class="lq-value">' + floorText + '</div></div></div>' +
+      '<div class="lq-item"><div class="lq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div><div><div class="lq-label">' + __('listing.lq_state') + '</div><div class="lq-value">' + (conditionNames[listing.condition] || __('index.qf_euro')) + '</div></div></div>' +
+      '<div class="lq-item"><div class="lq-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0"/></svg></div><div><div class="lq-label">' + __('listing.lq_furn') + '</div><div class="lq-value">' + (furnitureNames[listing.furniture] || '') + '</div></div></div>' +
+      '</div>' +
+
+      '<div class="listing-section"><h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> ' + __('listing.sec_desc') + '</h3><p class="listing-desc">' + (listing.description || __('listing.no_description')) + '</p></div>' +
+
+      '<div class="listing-section"><h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> ' + __('listing.sec_amenities') + '</h3><div class="listing-amenities">' +
+      (listing.amenities || allAmenities).map(function(a) { return '<span class="listing-amenity">' + a + '</span>'; }).join('') +
+      '</div></div>' +
+
+      // Nearby
+      (listing.nearby && listing.nearby.length > 0 ? '<div class="listing-section"><h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> ' + __('listing.sec_nearby') + '</h3><div class="listing-amenities">' + listing.nearby.map(function(n){return '<span class="listing-amenity">'+n+'</span>';}).join('') + '</div></div>' : '') +
+
+      '<div class="listing-section"><h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> ' + __('listing.owner_section') + '</h3>' +
+      '<div class="owner-card"><div class="owner-row"><div class="owner-avatar">' + initials + '</div><div><div class="owner-name">' + ctxUser.name + ' ' + (ctxUser.surname || '') + '</div><div class="owner-joined">' + (ownerJoinText ? __('listing.joined_platform') + ' \u00b7 ' + ownerJoinText : '') + '</div></div></div>' +
+      '<div class="owner-actions"><button class="btn btn-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ' + __('listing.btn_call') + '</button>' +
+      '<button class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ' + __('listing.btn_message') + '</button></div></div></div>' +
+      '</div>' +
+
+      (fromUser ?
+      '<div class="edit-form' + (isEdit ? ' active' : '') + '" id="edit-form">' +
+
+      // 1. Asosiy ma'lumotlar
+      '<div class="edit-card"><h3>' + __('listing.edit_basic') + '</h3>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('listing.label_purpose') + '</label><select class="filter-select" id="edit-purpose"><option value="ijara"' + (listing.purpose==='ijara'?' selected':'') + '>' + __('listing.purpose_rent') + '</option><option value="sotish"' + (listing.purpose==='sotish'?' selected':'') + '>' + __('listing.purpose_sale') + '</option></select></div>' +
+      '<div class="form-group"><label>' + __('submit.property_type') + '</label><select class="filter-select" id="edit-type"><option value="kvartira"' + (listing.type==='kvartira'?' selected':'') + '>' + typeNames.kvartira + '</option><option value="uy"' + (listing.type==='uy'?' selected':'') + '>' + typeNames.uy + '</option><option value="studiya"' + (listing.type==='studiya'?' selected':'') + '>' + typeNames.studiya + '</option><option value="xona"' + (listing.type==='xona'?' selected':'') + '>' + typeNames.xona + '</option></select></div></div>' +
+      '<div class="form-group"><label>' + __('listing.label_title') + '</label><input type="text" class="form-input" id="edit-title" value="' + listing.title + '"></div>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + (listing.purpose==='ijara' ? __('submit.price_rent') : __('submit.price_sale')) + '</label><input type="text" class="form-input price-format" id="edit-price" value="' + listing.price + '" inputmode="numeric"></div>' +
+      '<div class="form-group"><label>' + __('listing.label_currency') + '</label><select class="filter-select" id="edit-currency"><option' + (listing.currency==='UZS'?' selected':'') + '>UZS</option><option' + (listing.currency==='USD'?' selected':'') + '>USD</option></select></div></div>' +
+      '<div class="form-group"><label>' + __('submit.who_for').replace(/\?$/,'') + '</label><select class="filter-select" id="edit-audience"><option value="family"' + (listing.audience==='family'?' selected':'') + '>' + audienceNames.family + '</option><option value="men"' + (listing.audience==='men'?' selected':'') + '>' + audienceNames.men + '</option><option value="women"' + (listing.audience==='women'?' selected':'') + '>' + audienceNames.women + '</option><option value="anyone"' + (listing.audience==='anyone'?' selected':'') + '>' + audienceNames.anyone + '</option></select></div>' +
+      '</div>' +
+
+      // 2. Tafsilotlar
+      '<div class="edit-card"><h3>' + __('listing.edit_details') + '</h3>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('submit.label_rooms') + '</label><input type="number" class="form-input" id="edit-rooms" value="' + listing.rooms + '"></div>' +
+      '<div class="form-group"><label>' + __('submit.label_baths') + '</label><input type="number" class="form-input" id="edit-bathrooms" value="' + (listing.bathrooms||1) + '"></div></div>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('submit.label_area_m2') + '</label><input type="number" class="form-input" id="edit-area" value="' + listing.area + '"></div>' +
+      '<div class="form-group"><label>' + __('submit.label_floor') + '</label><div style="display:flex;gap:8px;align-items:center;"><input type="number" class="form-input" id="edit-floor" value="' + (listing.floor||'') + '" placeholder="5" style="flex:1;"><span style="color:var(--muted-fg);">/</span><input type="number" class="form-input" id="edit-maxfloor" value="' + (listing.maxFloor||'') + '" placeholder="9" style="width:80px;"></div></div></div>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('submit.label_repair') + '</label><select class="filter-select" id="edit-condition"><option value="euro"' + (listing.condition==='euro'?' selected':'') + '>' + conditionNames.euro + '</option><option value="good"' + (listing.condition==='good'?' selected':'') + '>' + conditionNames.good + '</option><option value="average"' + (listing.condition==='average'?' selected':'') + '>' + conditionNames.average + '</option><option value="needs_repair"' + (listing.condition==='needs_repair'?' selected':'') + '>' + conditionNames.needs_repair + '</option></select></div>' +
+      '<div class="form-group"><label>' + __('submit.label_furniture') + '</label><select class="filter-select" id="edit-furniture"><option value="furnished"' + (listing.furniture==='furnished'?' selected':'') + '>' + furnitureNames.furnished + '</option><option value="partial"' + (listing.furniture==='partial'?' selected':'') + '>' + furnitureNames.partial + '</option><option value="empty"' + (listing.furniture==='empty'?' selected':'') + '>' + furnitureNames.empty + '</option></select></div></div>' +
+      '<div class="form-group"><label>' + __('submit.label_description') + '</label><textarea class="form-input" id="edit-desc" style="min-height:120px;resize:vertical;">' + (listing.description||'') + '</textarea></div>' +
+      '</div>' +
+
+      // 3. Joylashuv
+      '<div class="edit-card"><h3>' + __('listing.edit_location') + '</h3>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('submit.label_province') + '</label><select class="filter-select" id="edit-province">' + viloyatOptions + '</select></div>' +
+      '<div class="form-group"><label>' + __('submit.label_district') + '</label><select class="filter-select" id="edit-district">' + tumanOptions + '</select></div></div>' +
+      '<div class="edit-row">' +
+      '<div class="form-group"><label>' + __('listing.label_neighborhood') + '</label><input type="text" class="form-input" id="edit-neighborhood" value="' + (listing.neighborhood||'') + '"></div>' +
+      '<div class="form-group"><label>' + __('submit.label_metro_near') + '</label><select class="filter-select" id="edit-metro">' + metroOptions + '</select></div></div>' +
+      '<div class="form-group"><label>' + __('listing.label_full_address') + '</label><input type="text" class="form-input" id="edit-address" value="' + (listing.address||'') + '"></div>' +
+      '<div class="form-group"><label>' + __('listing.label_landmark') + '</label><input type="text" class="form-input" id="edit-landmark" value="' + (listing.landmark||'') + '"></div>' +
+      '</div>' +
+
+      // 4. Qulayliklar
+      '<div class="edit-card"><h3>' + __('listing.edit_amenities') + '</h3>' +
+      '<div class="nearby-pills" id="edit-amenities">' +
+      allAmenities.map(function(a) {
+        var isActive = listing.amenities && listing.amenities.indexOf(a) !== -1;
+        return '<button type="button" class="nearby-pill' + (isActive?' active':'') + '" onclick="this.classList.toggle(\'active\')">' + a + '</button>';
+      }).join('') +
+      '</div></div>' +
+
+      // 5. Yaqin atrofda
+      '<div class="edit-card"><h3>' + __('listing.edit_nearby') + '</h3>' +
+      '<div class="nearby-pills" id="edit-nearby">' +
+      allNearby.map(function(n) {
+        var isActive = listing.nearby && listing.nearby.indexOf(n) !== -1;
+        return '<button type="button" class="nearby-pill' + (isActive?' active':'') + '" onclick="this.classList.toggle(\'active\')">' + n + '</button>';
+      }).join('') +
+      '</div></div>' +
+
+      // 6. Media
+      '<div class="edit-card"><h3>' + __('listing.edit_media') + '</h3>' +
+      '<div class="upload-area" onclick="document.getElementById(\'edit-photos\').click()" style="margin-bottom:12px;">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-icon"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>' +
+      '<h3 class="upload-title">' + __('listing.upload_update') + '</h3><p class="upload-sub">' + __('listing.upload_hint') + '</p>' +
+      '<input type="file" id="edit-photos" multiple accept="image/*" style="display:none;">' +
+      '</div></div>' +
+
+      // Save / Cancel
+      '<div style="display:flex;gap:10px;position:sticky;bottom:24px;background:var(--bg);padding:16px 0;border-top:1px solid var(--border-light);">' +
+      '<button class="btn btn-primary" onclick="saveListing(' + listing.id + ')" style="flex:1;height:48px;font-size:15px;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> ' + __('listing.save_changes') + '</button>' +
+      '<a href="listing.html?id=' + listing.id + '" class="btn btn-outline" style="height:48px;padding:0 24px;font-size:15px;">' + __('listing.cancel') + '</a></div>' +
+      '</div>' : '');
+
+    document.getElementById('listing-page').innerHTML = html;
+    if (typeof initCustomSelects === 'function') initCustomSelects();
+
+    var chatBtn = document.querySelector('.owner-actions .btn-outline.btn-sm');
+    if (chatBtn && !fromUser) {
+      chatBtn.addEventListener('click', function () {
+        uyaStartChat(listing.id);
+      });
+    }
+
+    // Viloyat o'zgarganda tumanlarni yangilash (owner edit only)
+    if (fromUser) {
+    var provSel = document.getElementById('edit-province');
+    if (provSel) {
+      provSel.addEventListener('change', function() {
+        var distSel = document.getElementById('edit-district');
+        var list = tumanlar[this.value] || [];
+        distSel.innerHTML = '<option value="">' + __('listing.district_ph') + '</option>' + list.map(function(t){return '<option>'+t+'</option>';}).join('');
+        // Re-init custom select for district
+        distSel.removeAttribute('data-cs-done');
+        var oldCs = distSel.closest('.custom-select');
+        if (oldCs) {
+          oldCs.parentNode.insertBefore(distSel, oldCs);
+          oldCs.remove();
+          distSel.style.display = '';
+        }
+        if (typeof initCustomSelects === 'function') initCustomSelects();
+      });
+    }
+    }
+  }
+
+  function deleteListing(id) {
+    showConfirmModal({
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
+      iconBg: 'rgba(239,68,68,.1)',
+      iconColor: 'var(--destructive)',
+      title: __('listing.del_title'),
+      text: __('listing.del_body'),
+      confirmText: __('listing.del_confirm'),
+      confirmClass: "btn-danger",
+      cancelText: __('listing.cancel'),
+      onConfirm: function() {
+        function done() {
+          showNotification(__('listing.deleted_ok'), 'success');
+          setTimeout(function () { window.location.href = 'profile.html#listings'; }, 1000);
+        }
+        if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+          window.UyaApi.deleteListing(id).then(done).catch(function () {
+            showNotification(__('listing.del_body'), 'error');
+          });
+          return;
+        }
+        var user = getCurrentUser();
+        if (user && user.listings) {
+          user.listings = user.listings.filter(function (l) { return l.id !== id; });
+          localStorage.setItem('kv_user', JSON.stringify(user));
+          if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+        }
+        done();
+      }
+    });
+  }
+
+  // Reusable confirm modal (same as profile.html)
+  window.showConfirmModal = window.showConfirmModal || function(opts) {
+    var existing = document.querySelector('.confirm-overlay');
+    if (existing) existing.remove();
+    var ov = document.createElement('div');
+    ov.className = 'confirm-overlay';
+    ov.innerHTML =
+      '<div class="confirm-modal">' +
+      '<div class="confirm-modal-icon" style="background:' + (opts.iconBg || 'var(--primary-light)') + ';color:' + (opts.iconColor || 'var(--primary)') + ';">' + opts.icon + '</div>' +
+      '<h3>' + opts.title + '</h3>' +
+      '<p>' + opts.text + '</p>' +
+      '<div class="confirm-modal-actions">' +
+      '<button class="btn btn-outline" id="confirm-cancel">' + (opts.cancelText || __('listing.cancel')) + '</button>' +
+      '<button class="btn ' + (opts.confirmClass || 'btn-primary') + '" id="confirm-ok">' + (opts.confirmText || __('auth.confirm')) + '</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function() { ov.classList.add('open'); });
+    ov.querySelector('#confirm-cancel').onclick = function() { ov.classList.remove('open'); setTimeout(function(){ov.remove();},300); };
+    ov.querySelector('#confirm-ok').onclick = function() { ov.classList.remove('open'); setTimeout(function(){ov.remove();},300); if(opts.onConfirm) opts.onConfirm(); };
+    ov.addEventListener('click', function(e) { if(e.target===ov){ov.classList.remove('open');setTimeout(function(){ov.remove();},300);} });
+  };
+
+  function getVal(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  function saveListing(id) {
+    var user = getCurrentUser();
+    if (!user) return;
+    var listing = user.listings.find(function(l) { return l.id === id; });
+    if (!listing) return;
+
+    // Asosiy
+    listing.purpose = getVal('edit-purpose') || listing.purpose;
+    listing.type = getVal('edit-type') || listing.type;
+    listing.title = getVal('edit-title') || listing.title;
+    var rawPrice = getVal('edit-price').replace(/\s/g, '').replace(/\D/g, '');
+    listing.price = rawPrice ? rawPrice.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : listing.price;
+    listing.currency = getVal('edit-currency') || listing.currency;
+    listing.audience = getVal('edit-audience') || listing.audience;
+
+    // Tafsilotlar
+    listing.rooms = parseInt(getVal('edit-rooms')) || listing.rooms;
+    listing.bathrooms = parseInt(getVal('edit-bathrooms')) || listing.bathrooms;
+    listing.area = parseInt(getVal('edit-area')) || listing.area;
+    listing.floor = getVal('edit-floor') || listing.floor;
+    listing.maxFloor = getVal('edit-maxfloor') || listing.maxFloor;
+    listing.condition = getVal('edit-condition') || listing.condition;
+    listing.furniture = getVal('edit-furniture') || listing.furniture;
+    listing.description = getVal('edit-desc') || listing.description;
+
+    // Joylashuv
+    listing.province = getVal('edit-province') || listing.province;
+    listing.district = getVal('edit-district') || listing.district;
+    listing.neighborhood = getVal('edit-neighborhood') || listing.neighborhood;
+    listing.metro = getVal('edit-metro') || listing.metro;
+    listing.address = getVal('edit-address') || listing.address;
+    listing.landmark = getVal('edit-landmark') || listing.landmark;
+
+    // Qulayliklar
+    var amenitiesEl = document.getElementById('edit-amenities');
+    if (amenitiesEl) {
+      listing.amenities = [];
+      amenitiesEl.querySelectorAll('.nearby-pill.active').forEach(function(p) {
+        listing.amenities.push(p.textContent.trim());
+      });
+    }
+
+    // Yaqin atrofda
+    var nearbyEl = document.getElementById('edit-nearby');
+    if (nearbyEl) {
+      listing.nearby = [];
+      nearbyEl.querySelectorAll('.nearby-pill.active').forEach(function(p) {
+        listing.nearby.push(p.textContent.trim());
+      });
+    }
+
+    var payload = {
+      title: listing.title,
+      property_type: listing.type,
+      purpose: listing.purpose,
+      price: parseInt(String(listing.price).replace(/\s/g, ''), 10) || 0,
+      currency: listing.currency,
+      rooms: listing.rooms,
+      bathrooms: listing.bathrooms,
+      area: listing.area,
+      floor: listing.floor,
+      max_floor: listing.maxFloor,
+      province_text: listing.province,
+      district_text: listing.district,
+      neighborhood: listing.neighborhood,
+      metro: listing.metro,
+      address: listing.address,
+      landmark: listing.landmark,
+      condition: listing.condition,
+      furniture: listing.furniture,
+      audience: listing.audience,
+      description: listing.description,
+      amenities: listing.amenities,
+      nearby: listing.nearby,
+    };
+
+    function done() {
+      showNotification(__('listing.updated_ok'), 'success');
+      setTimeout(function () { window.location.href = 'listing.html?id=' + id; }, 1000);
+    }
+
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.updateListing(id, payload)
+        .then(function () {
+          if (window.UyaPlatform.syncUserFromApi) return window.UyaPlatform.syncUserFromApi();
+        })
+        .then(done)
+        .catch(function () {
+          showNotification(__('listing.save_changes'), 'error');
+        });
+      return;
+    }
+
+    localStorage.setItem('kv_user', JSON.stringify(user));
+    if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+    done();
+  }
+
+  if (window.UyaI18n && typeof UyaI18n.whenReady === 'function') {
+    UyaI18n.whenReady(function () {
+      if (document.body && document.body.getAttribute('data-page') === 'listing') renderListingPage();
+    });
+  }
+
+  // Soft-rerender hook: js/main.js calls this on language switch so we avoid
+  // a full page reload (and the 2 MB seed re-fetch that came with it).
+  window.UyaPageRerender = function () {
+    if (document.body && document.body.getAttribute('data-page') === 'listing') {
+      renderListingPage();
+    }
+  };
+
+  window.uyaStartChat = function (listingId) {
+    if (!isLoggedIn()) {
+      sessionStorage.setItem('kv_redirect', 'listing.html?id=' + listingId);
+      sessionStorage.setItem('kv_notify', __('notifications.login_required'));
+      window.location.href = 'auth.html';
+      return;
+    }
+    var text = window.prompt(__('listing.btn_message') + ':', 'Salom!');
+    if (!text || !text.trim()) return;
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.startConversation(listingId, text.trim())
+        .then(function () {
+          showNotification(__('listing.btn_message'), 'success');
+          window.location.href = 'profile.html#messages';
+        })
+        .catch(function () {
+          showNotification(__('listing.not_found'), 'error');
+        });
+    }
+  };
+  </script>
+</body>
+</html>

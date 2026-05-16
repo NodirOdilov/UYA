@@ -1,0 +1,6 @@
+# Uya Telegram Bot
+aiogram>=3.13,<4
+aiohttp>=3.10,<4
+pydantic-settings>=2.5,<3
+redis>=5.0,<6
+python-dotenv>=1.0,<2

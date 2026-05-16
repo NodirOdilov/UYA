@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening profilim - Uya</title>
+  <meta name="description" content="Uya - Shaxsiy kabinet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 28'><rect width='52' height='28' rx='10' fill='%232d9d8f'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='800' font-size='12'>Uya</text></svg>">
+</head>
+<body data-page="profile">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Uya">
+        <div class="logo-icon">Uya<div class="logo-dot"></div></div>
+      </a>
+      <div class="nav-links">
+        <a href="search.html?type=rent" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> <span data-i18n="nav.rent">Ijara</span></a>
+        <a href="search.html?type=buy" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span data-i18n="nav.buy">Sotib olish</span></a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <button class="icon-btn" data-i18n-aria="aria.search" aria-label="Qidirish" onclick="toggleSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <div class="nav-search-input"><input type="text" data-i18n-placeholder="nav.search_placeholder" placeholder="Qidirish..." onkeydown="if(event.key==='Enter')window.location.href='search.html'"><button class="search-go" onclick="window.location.href='search.html'"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="search-close" onclick="closeSearchBar(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+        </div>
+        <div class="lang-switcher">
+          <button class="icon-btn" onclick="toggleLangMenu()" data-i18n-aria="aria.language" aria-label="Til"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></button>
+          <div class="lang-menu" id="lang-menu">
+            <button type="button" class="lang-option active" data-lang="uz"><img src="https://flagcdn.com/w80/uz.png" alt="UZ" class="lang-flag"><span data-i18n="common.lang_uz">O'zbekcha</span></button>
+            <button type="button" class="lang-option" data-lang="ru"><img src="https://flagcdn.com/w80/ru.png" alt="RU" class="lang-flag"><span data-i18n="common.lang_ru">Русский</span></button>
+            <button type="button" class="lang-option" data-lang="en"><img src="https://flagcdn.com/w80/gb.png" alt="EN" class="lang-flag"><span data-i18n="common.lang_en">English</span></button>
+          </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" data-i18n-aria="aria.theme" aria-label="Theme"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="auth.html" class="btn btn-secondary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> <span data-i18n="nav.login">Kirish</span></a>
+        <a href="submit.html" class="btn btn-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span data-i18n="nav.post">E'lon berish</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROFILE PAGE -->
+  <div class="profile-page" id="profile-page">
+    <!-- Full-width sidebar layout -->
+    <div class="profile-layout">
+      <!-- Sidebar Navigation (left) -->
+      <aside class="profile-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label" data-i18n="profile.sidebar_main">Asosiy</div>
+          <button class="sidebar-item" data-tab="profile" onclick="switchProfileTab('profile')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span data-i18n="profile.prof">Profil</span>
+          </button>
+          <button class="sidebar-item active" data-tab="listings" onclick="switchProfileTab('listings')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+            <span data-i18n="profile.my_ads">Mening e'lonlarim</span>
+            <span class="sidebar-badge" id="listings-count">0</span>
+          </button>
+          <button class="sidebar-item" data-tab="saved" onclick="switchProfileTab('saved')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+            <span data-i18n="profile.saved">Saqlangan</span>
+            <span class="sidebar-badge" id="saved-count">0</span>
+          </button>
+          <button class="sidebar-item" data-tab="notifications" onclick="switchProfileTab('notifications')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span data-i18n="profile.notifications">Bildirishnomalar</span>
+            <span class="sidebar-badge" id="notif-count">0</span>
+          </button>
+          <button class="sidebar-item" data-tab="messages" onclick="switchProfileTab('messages')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-i18n="profile.messages">Xabarlar</span>
+          </button>
+        </div>
+        <div class="sidebar-sep"></div>
+        <div class="sidebar-section">
+          <div class="sidebar-label" data-i18n="profile.sidebar_manage">Boshqaruv</div>
+          <button class="sidebar-item" data-tab="settings" onclick="switchProfileTab('settings')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span data-i18n="profile.settings">Sozlamalar</span>
+          </button>
+          <button class="sidebar-item" data-tab="security" onclick="switchProfileTab('security')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="profile.security">Xavfsizlik</span>
+          </button>
+          <button class="sidebar-item" data-tab="devices" onclick="switchProfileTab('devices')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            <span data-i18n="profile.devices">Qurilmalar</span>
+          </button>
+        </div>
+        <div class="sidebar-sep"></div>
+        <div class="sidebar-section">
+          <button class="sidebar-item logout" onclick="logoutUser()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span data-i18n="profile.logout">Chiqish</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Area (right) -->
+      <div class="profile-main">
+        <!-- Content Sections -->
+        <div class="profile-section" id="tab-profile">
+          <div class="profile-header" id="profile-header"></div>
+          <div class="profile-stats" id="profile-stats"></div>
+        </div>
+        <div class="profile-section active" id="tab-listings"></div>
+        <div class="profile-section" id="tab-saved"></div>
+        <div class="profile-section" id="tab-notifications"></div>
+        <div class="profile-section" id="tab-messages"></div>
+        <div class="profile-section" id="tab-settings"></div>
+        <div class="profile-section" id="tab-security"></div>
+        <div class="profile-section" id="tab-devices"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a href="index.html" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="bn.home">Bosh</span></a>
+      <a href="search.html" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span data-i18n="bn.search">Qidirish</span></a>
+      <a href="submit.html" class="bn-item plus-btn"><div class="plus-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div></a>
+      <a href="profile.html#saved" class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span data-i18n="bn.saved">Saqlangan</span></a>
+      <a href="profile.html" class="bn-item active"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="bn.profile">Profil</span></a>
+    </div>
+  </nav>
+
+  <script src="assets/js/api-config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/uya-platform.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-footer.js"></script>
+  <script>
+  function __(k) {
+    return (window.UyaI18n && UyaI18n.t) ? UyaI18n.t(k) : k;
+  }
+  // ===== PROFILE PAGE LOGIC =====
+  document.addEventListener('DOMContentLoaded', function() {
+    if (!isLoggedIn()) {
+      window.location.href = 'auth.html';
+      return;
+    }
+
+    function boot() {
+      var user = getCurrentUser();
+      if (!user) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      initProfilePage(user);
+    }
+
+    function initProfilePage(user) {
+    function relTpl(key, n) {
+      return String(__(key)).replace(/\{n\}/g, String(n));
+    }
+    function escAttr(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;');
+    }
+    var FALLBACK_SAVED_IMG = 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&auto=format&fit=crop';
+    var initials = (user.name[0] + user.surname[0]).toUpperCase();
+    var joinDate = new Date(user.joinDate);
+    var months = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+    var langUi = (window.UyaI18n && UyaI18n.getLang && UyaI18n.getLang()) || 'uz';
+    var joinLocale = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' }[langUi] || 'uz-UZ';
+    var joinText;
+    try {
+      joinText = new Intl.DateTimeFormat(joinLocale, { month: 'long', year: 'numeric' }).format(joinDate);
+    } catch (e1) {
+      joinText = months[joinDate.getMonth()] + ' ' + joinDate.getFullYear();
+    }
+    var activeListings = user.listings ? user.listings.filter(function(l){return l.status==='active'}).length : 0;
+    var totalViews = user.listings ? user.listings.reduce(function(s,l){return s + (l.views||0)},0) : 0;
+
+    // === HEADER ===
+    document.getElementById('profile-header').innerHTML =
+      '<div class="profile-avatar">' + initials + '</div>' +
+      '<div class="profile-info">' +
+      '<div class="profile-name">' + user.name + ' ' + user.surname + '</div>' +
+      '<div class="profile-email"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ' + user.email + '</div>' +
+      '<div class="profile-meta">' +
+      '<span class="profile-meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ' + (user.city || 'Toshkent') + '</span>' +
+      '<span class="profile-meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ' + (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay(user.phone) : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX')) + '</span>' +
+      '<span class="profile-meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> ' + __('listing.joined_platform') + ' · ' + joinText + '</span>' +
+      '</div></div>' +
+      '<div class="profile-actions">' +
+      '<a href="submit.html" class="btn btn-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg> ' + __('profile.new_listing') + '</a>' +
+      '<button class="btn btn-outline btn-sm" onclick="switchProfileTab(\'settings\')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> ' + __('profile.settings') + '</button>' +
+      '</div>';
+
+    // === STATS ===
+    document.getElementById('profile-stats').innerHTML =
+      '<div class="profile-stat-card"><div class="ps-icon green"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg></div><div class="ps-value">' + activeListings + '</div><div class="ps-label">' + __('profile.stat_active') + '</div></div>' +
+      '<div class="profile-stat-card"><div class="ps-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="ps-value">' + totalViews + '</div><div class="ps-label">' + __('profile.stat_views') + '</div></div>' +
+      '<div class="profile-stat-card"><div class="ps-icon orange"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></div><div class="ps-value">' + (user.saved ? user.saved.length : 0) + '</div><div class="ps-label">' + __('profile.stat_saved') + '</div></div>' +
+      '<div class="profile-stat-card"><div class="ps-icon purple"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div class="ps-value">' + (user.notifications ? user.notifications.filter(function(n){return !n.read}).length : 0) + '</div><div class="ps-label">' + __('profile.stat_new_msg') + '</div></div>';
+
+    // === TAB COUNTS ===
+    document.getElementById('listings-count').textContent = user.listings ? user.listings.length : 0;
+    document.getElementById('saved-count').textContent = user.saved ? user.saved.length : 0;
+
+    // === LISTINGS TAB ===
+    var listingsHtml = '';
+    if (user.listings && user.listings.length > 0) {
+      listingsHtml = '<div class="my-listings-list">';
+      user.listings.forEach(function(l) {
+        var badgeClass = l.status === 'active' ? 'active' : l.status === 'review' ? 'review' : 'expired';
+        var badgeText = l.status === 'active' ? __('listing.status_active') : l.status === 'review' ? __('listing.status_review') : __('listing.status_expired');
+        var purposeText = l.purpose === 'ijara' ? __('common.per_month') : '';
+        listingsHtml += '<a href="listing.html?id=' + l.id + '" class="my-listing-card" style="text-decoration:none;color:inherit;cursor:pointer;">' +
+          '<div class="ml-thumb"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>' +
+          '<div class="ml-info">' +
+          '<div class="ml-title">' + l.title + ' <span class="ml-badge ' + badgeClass + '">' + badgeText + '</span></div>' +
+          '<div class="ml-details">' +
+          '<span class="ml-detail"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ' + l.district + '</span>' +
+          '<span class="ml-detail"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg> ' + l.rooms + ' ' + __('common.rooms') + '</span>' +
+          '<span class="ml-detail"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg> ' + l.area + ' m\u00b2</span>' +
+          '<span class="ml-detail"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg> ' + l.floor + '</span>' +
+          '</div>' +
+          '<div class="ml-price">' + l.price + ' ' + l.currency + ' <span>' + purposeText + '</span></div>' +
+          '<div class="ml-footer">' +
+          '<div class="ml-stats">' +
+          '<span class="ml-stat"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> ' + l.views + ' ' + __('common.views') + '</span>' +
+          '<span class="ml-stat"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> ' + l.date + '</span>' +
+          '</div>' +
+          '<div class="ml-actions">' +
+          '<button class="ml-action" title="' + __('profile.edit') + '" onclick="event.preventDefault();event.stopPropagation();window.location.href=\'listing.html?id=' + l.id + '&edit=true\';"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>' +
+          '<button class="ml-action delete" title="' + __('profile.delete') + '" onclick="event.preventDefault();event.stopPropagation();deleteListingFromProfile(' + l.id + ');"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>' +
+          '</div></div></div></a>';
+      });
+      listingsHtml += '</div>';
+    } else {
+      listingsHtml = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg><h3>' + __('profile.empty_listings_title') + '</h3><p>' + __('profile.empty_listings_desc') + '</p><a href="submit.html" class="btn btn-primary">' + __('index.link_post') + '</a></div>';
+    }
+    document.getElementById('tab-listings').innerHTML = listingsHtml;
+
+    // === SAVED TAB ===
+    var savedHtml = '';
+    if (user.saved && user.saved.length > 0) {
+      savedHtml = '<div class="saved-grid">';
+      user.saved.forEach(function(s) {
+        var imgSrc = s.imageUrl ? String(s.imageUrl).trim() : '';
+        var thumb = imgSrc
+          ? '<div class="sc-img sc-img-photo"><img src="' + escAttr(imgSrc) + '" alt="" loading="lazy" decoding="async"></div>'
+          : '<div class="sc-img sc-img-photo"><img src="' + escAttr(FALLBACK_SAVED_IMG) + '" alt="" loading="lazy" decoding="async"></div>';
+        savedHtml += '<div class="saved-card">' +
+          '<a href="listing.html?id=' + encodeURIComponent(s.id) + '" class="saved-card-main-link" style="text-decoration:none;color:inherit;display:block;">' +
+          thumb +
+          '<div class="sc-body">' +
+          '<div class="sc-title">' + s.title + '</div>' +
+          '<div class="sc-meta">' +
+          '<span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ' + s.district + '</span>' +
+          '<span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/></svg> ' + s.rooms + ' ' + __('common.rooms') + '</span>' +
+          '<span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg> ' + s.area + ' m\u00b2</span>' +
+          '</div>' +
+          '<div class="sc-price">' + s.price + ' <span>' + s.currency + '</span></div>' +
+          '</div></a>' +
+          '<button type="button" class="sc-remove" title="' + __('profile.remove_saved') + '" onclick="removeSavedListing(' + s.id + ', event)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
+          '</div>';
+      });
+      savedHtml += '</div>';
+    } else {
+      savedHtml = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><h3>' + __('profile.empty_saved_title') + '</h3><p>' + __('profile.empty_saved_desc') + '</p><a href="search.html" class="btn btn-primary">' + __('profile.browse_listings') + '</a></div>';
+    }
+    document.getElementById('tab-saved').innerHTML = savedHtml;
+
+    // === NOTIFICATIONS TAB ===
+    var notifHtml = '';
+    if (user.notifications && user.notifications.length > 0) {
+      notifHtml = '<div class="notif-page-list">';
+      user.notifications.forEach(function(n) {
+        var icon = n.type === 'success' ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>'
+          : n.type === 'message' ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
+          : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+        var notifTxt =
+          typeof window.resolveNotificationText === 'function' ? window.resolveNotificationText(n) : (n.text || '');
+        var notifWhen =
+          typeof window.resolveNotificationTime === 'function' ? window.resolveNotificationTime(n) : (n.time || '');
+        notifHtml += '<div class="notif-page-item' + (n.read ? '' : ' unread') + ' notif-' + n.type + '">' +
+          '<div class="notif-page-icon">' + icon + '</div>' +
+          '<div class="notif-page-body"><div class="notif-page-text">' + notifTxt + '</div><div class="notif-page-time">' + notifWhen + '</div></div>' +
+          (n.read ? '' : '<span class="notif-page-dot"></span>') +
+          '</div>';
+      });
+      notifHtml += '</div>';
+    } else {
+      notifHtml = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><h3>' + __('profile.empty_notif_title') + '</h3><p>' + __('profile.empty_notif_desc') + '</p></div>';
+    }
+    document.getElementById('tab-notifications').innerHTML = notifHtml;
+    document.getElementById('notif-count').textContent = user.notifications ? user.notifications.filter(function(n){return !n.read}).length : 0;
+
+    // === MESSAGES TAB ===
+    (function renderMessagesTab() {
+      if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+        window.UyaApi.conversations().then(function (data) {
+          var rows = data.results || data || [];
+          if (!rows.length) {
+            document.getElementById('tab-messages').innerHTML =
+              '<div class="empty-state"><h3>' + __('profile.empty_msg_title') + '</h3><p>' + __('profile.empty_msg_desc') + '</p></div>';
+            return;
+          }
+          var msgHtml = '<div class="my-listings-list">';
+          rows.forEach(function (c) {
+            var lt = c.listing && c.listing.title ? c.listing.title : 'Chat';
+            var last = c.last_message && c.last_message.body ? c.last_message.body : '';
+            msgHtml += '<a href="listing.html?id=' + (c.listing ? c.listing.id : '') + '" class="my-listing-card" style="text-decoration:none;color:inherit;"><div class="ml-info"><div class="ml-title">' + lt + '</div><div class="ml-details">' + last + '</div></div></a>';
+          });
+          document.getElementById('tab-messages').innerHTML = msgHtml + '</div>';
+        });
+        return;
+      }
+      document.getElementById('tab-messages').innerHTML =
+      '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><h3>' + __('profile.empty_msg_title') + '</h3><p>' + __('profile.empty_msg_desc') + '</p><a href="search.html" class="btn btn-primary">' + __('profile.browse_listings') +       '</a></div>';
+    })();
+
+    // === SETTINGS TAB ===
+    document.getElementById('tab-settings').innerHTML =
+      '<div class="settings-grid">' +
+      '<div class="settings-card">' +
+      '<h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> ' + __('profile.settings_personal') + '</h3>' +
+      '<p class="sc-desc">' + __('profile.settings_personal_d') + '</p>' +
+      '<div class="form-group"><label>' + __('profile.label_name') + '</label><input type="text" class="form-input" value="' + user.name + '" id="set-name"></div>' +
+      '<div class="form-group"><label>' + __('profile.label_surname') + '</label><input type="text" class="form-input" value="' + user.surname + '" id="set-surname"></div>' +
+      '<div class="form-group"><label>' + __('profile.label_bio') + '</label><textarea class="form-input" style="min-height:80px;resize:vertical;" id="set-bio">' + (user.bio || '') + '</textarea></div>' +
+      '<div class="form-group"><label>' + __('profile.label_city') + '</label><input type="text" class="form-input" value="' + (user.city || '') + '" id="set-city"></div>' +
+      '<button class="btn btn-primary btn-sm" onclick="saveProfile()">' + __('profile.save') + '</button>' +
+      '</div>' +
+
+      '<div class="settings-card">' +
+      '<h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> ' + __('profile.contact_title') + '</h3>' +
+      '<p class="sc-desc">' + __('profile.contact_desc') + '</p>' +
+      '<div class="form-group"><label>' + __('profile.label_email') + '</label><input type="email" class="form-input" value="' + user.email + '" id="set-email"></div>' +
+      '<div class="form-group"><label>' + __('profile.label_phone') + '</label><input type="text" class="form-input" value="' + (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay(user.phone) : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX')) + '" id="set-phone" readonly style="opacity:.85;"></div>' +
+      '<button class="btn btn-primary btn-sm" onclick="saveContact()">' + __('profile.save') + '</button>' +
+      '</div></div>';
+
+    // === SECURITY TAB ===
+    document.getElementById('tab-security').innerHTML =
+      '<div class="settings-grid">' +
+      '<div class="settings-card">' +
+      '<h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ' + __('profile.password_change') + '</h3>' +
+      '<p class="sc-desc">' + __('profile.password_desc') + '</p>' +
+      '<div class="form-group"><label>' + __('profile.current_password') + '</label><input type="password" class="form-input" placeholder="' + __('profile.ph_current_password') + '" id="set-oldpass"></div>' +
+      '<div class="form-group"><label>' + __('profile.new_password') + '</label><input type="password" class="form-input" placeholder="' + __('auth.pass_min') + '" id="set-newpass"></div>' +
+      '<div class="form-group"><label>' + __('profile.confirm_new_password') + '</label><input type="password" class="form-input" placeholder="' + __('auth.pass_repeat') + '" id="set-newpass2"></div>' +
+      '<button class="btn btn-primary btn-sm" onclick="changePassword()">' + __('profile.change_password_btn') + '</button>' +
+      '</div>' +
+
+      '<div class="settings-card danger-zone">' +
+      '<h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> ' + __('profile.danger_zone') + '</h3>' +
+      '<p class="sc-desc">' + __('profile.danger_desc') + '</p>' +
+      '<p style="font-size:13px;color:var(--muted-fg);margin-bottom:16px;line-height:1.5;">' + __('profile.delete_account_text') + '</p>' +
+      '<button class="btn btn-outline btn-sm" onclick="deleteAccount()" style="color:var(--destructive);border-color:rgba(239,68,68,.3);"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> ' + __('profile.delete_profile_btn') + '</button>' +
+      '</div></div>';
+
+    // === DEVICES TAB ===
+    var activeSessions = [
+      {id:1, device:'Windows PC', browser:'Chrome 124', ip:'195.158.12.xxx', location:'Toshkent, O\'zbekiston', lastActive:__('profile.session_active_now'), current:true, icon:'desktop'},
+      {id:2, device:'iPhone 15 Pro', browser:'Safari 17.4', ip:'195.158.12.xxx', location:'Toshkent, O\'zbekiston', lastActive:relTpl('profile.time_relative_minutes', 12), current:false, icon:'phone'},
+      {id:3, device:'MacBook Air', browser:'Firefox 125', ip:'82.215.97.xxx', location:'Samarqand, O\'zbekiston', lastActive:relTpl('profile.time_relative_hours', 2), current:false, icon:'laptop'}
+    ];
+    var inactiveSessions = [
+      {id:4, device:'Android telefon', browser:'Chrome Mobile 123', ip:'213.230.65.xxx', location:'Toshkent, O\'zbekiston', lastActive:relTpl('profile.time_relative_days', 3), icon:'phone'},
+      {id:5, device:'Windows PC', browser:'Edge 124', ip:'195.158.8.xxx', location:'Toshkent, O\'zbekiston', lastActive:relTpl('profile.time_relative_weeks', 1), icon:'desktop'},
+      {id:6, device:'iPad Air', browser:'Safari 17.2', ip:'82.215.97.xxx', location:'Buxoro, O\'zbekiston', lastActive:relTpl('profile.time_relative_weeks', 2), icon:'tablet'}
+    ];
+
+    var deviceIcons = {
+      desktop: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+      phone: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
+      laptop: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
+      tablet: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>'
+    };
+
+    function renderSession(s, isActive) {
+      var statusDot = s.current ? '<span class="dev-status current"></span>' : (isActive ? '<span class="dev-status active"></span>' : '<span class="dev-status inactive"></span>');
+      var statusText = s.current ? '<span style="color:var(--success);font-weight:600;">' + __('profile.current_session') + '</span>' : s.lastActive;
+      return '<div class="device-card' + (s.current ? ' current' : '') + '">' +
+        '<div class="dev-icon">' + deviceIcons[s.icon] + '</div>' +
+        '<div class="dev-info">' +
+        '<div class="dev-name">' + s.device + statusDot + '</div>' +
+        '<div class="dev-meta">' + s.browser + '</div>' +
+        '<div class="dev-meta"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ' + s.location + ' &middot; ' + s.ip + '</div>' +
+        '<div class="dev-time">' + statusText + '</div>' +
+        '</div>' +
+        (s.current ? '' : '<button class="dev-end" onclick="endSession(' + s.id + ',this)" title="' + __('profile.end_session') + '"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>') +
+        '</div>';
+    }
+
+    var devicesHtml =
+      '<div class="devices-header">' +
+      '<div><h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">' + __('profile.devices_title') + '</h3>' +
+      '<p style="font-size:13px;color:var(--muted-fg);">' + __('profile.devices_sub') + '</p></div>' +
+      '<button class="btn btn-outline btn-sm" onclick="endAllSessions()" style="color:var(--destructive);border-color:rgba(239,68,68,.2);flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> ' + __('profile.end_all') + '</button>' +
+      '</div>' +
+
+      '<div class="devices-section">' +
+      '<div class="devices-section-title"><span class="dev-dot-green"></span> ' + __('profile.active_sessions') + ' <span class="dev-count">' + activeSessions.length + '</span></div>' +
+      '<div class="devices-list" id="active-sessions">' +
+      activeSessions.map(function(s) { return renderSession(s, true); }).join('') +
+      '</div></div>' +
+
+      '<div class="devices-section">' +
+      '<div class="devices-section-title"><span class="dev-dot-gray"></span> ' + __('profile.inactive_sessions') + ' <span class="dev-count">' + inactiveSessions.length + '</span></div>' +
+      '<div class="devices-list" id="inactive-sessions">' +
+      inactiveSessions.map(function(s) { return renderSession(s, false); }).join('') +
+      '</div></div>' +
+
+      '<div class="devices-info">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
+      '<p>' + __('profile.devices_tip') + '</p>' +
+      '</div>';
+
+    document.getElementById('tab-devices').innerHTML = devicesHtml;
+
+    // Handle hash navigation
+    var hash = window.location.hash.replace('#', '');
+    if (hash && ['profile', 'listings', 'saved', 'settings', 'notifications', 'messages', 'security', 'devices'].indexOf(hash) !== -1) {
+      switchProfileTab(hash);
+    }
+    }
+
+    function runAfterI18n() {
+      if (window.UyaPlatform && window.UyaPlatform.useApi() && window.UyaApi.getToken()) {
+        window.UyaPlatform.syncUserFromApi().then(boot).catch(boot);
+      } else {
+        boot();
+      }
+    }
+    if (window.UyaI18n && typeof UyaI18n.whenReady === 'function') {
+      UyaI18n.whenReady(runAfterI18n);
+    } else {
+      runAfterI18n();
+    }
+
+    window.UyaPageRerender = function () {
+      var activeEl = document.querySelector('.sidebar-item.active');
+      var activeTab = activeEl ? activeEl.getAttribute('data-tab') : null;
+      runAfterI18n();
+      if (activeTab && typeof switchProfileTab === 'function') {
+        setTimeout(function () { switchProfileTab(activeTab); }, 300);
+      }
+    };
+  });
+
+  var validTabs = ['profile','listings','saved','settings','notifications','messages','security','devices'];
+
+  window.removeSavedListing = function(id, ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    function reload() { location.reload(); }
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.toggleFavorite(id).then(reload).catch(reload);
+      return;
+    }
+    var u = getCurrentUser();
+    if (!u || !u.saved) return;
+    u.saved = u.saved.filter(function (x) {
+      return String(x.id) !== String(id);
+    });
+    localStorage.setItem('kv_user', JSON.stringify(u));
+    if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(u);
+    reload();
+  };
+
+  function switchProfileTab(tab) {
+    if (validTabs.indexOf(tab) === -1) tab = 'listings';
+    // Update sidebar items
+    document.querySelectorAll('.sidebar-item').forEach(function(t) {
+      t.classList.toggle('active', t.getAttribute('data-tab') === tab);
+    });
+    // Show/hide sections
+    document.querySelectorAll('.profile-section').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    var section = document.getElementById('tab-' + tab);
+    if (section) section.classList.add('active');
+    // Update URL hash without scroll
+    history.replaceState(null, null, '#' + tab);
+    // Scroll to top
+    window.scrollTo({top: 0});
+  }
+
+  // Handle hash change (when clicking dropdown links on same page)
+  window.addEventListener('hashchange', function() {
+    var hash = window.location.hash.replace('#', '');
+    if (hash && validTabs.indexOf(hash) !== -1) {
+      switchProfileTab(hash);
+    }
+  });
+
+  function saveProfile() {
+    var user = getCurrentUser();
+    if (!user) return;
+    var payload = {
+      first_name: document.getElementById('set-name').value.trim() || user.name,
+      last_name: document.getElementById('set-surname').value.trim() || user.surname,
+      bio: document.getElementById('set-bio').value.trim(),
+      city: document.getElementById('set-city').value.trim(),
+    };
+    function done() {
+      showNotification(__('profile.toast_profile_saved'), 'success');
+      setTimeout(function () { location.reload(); }, 1000);
+    }
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.updateProfile(payload)
+        .then(function () { return window.UyaPlatform.syncUserFromApi(); })
+        .then(done)
+        .catch(function () { showNotification(__('profile.toast_profile_saved'), 'error'); });
+      return;
+    }
+    user.name = payload.first_name;
+    user.surname = payload.last_name;
+    user.bio = payload.bio;
+    user.city = payload.city;
+    localStorage.setItem('kv_user', JSON.stringify(user));
+    if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+    done();
+  }
+
+  function saveContact() {
+    var user = getCurrentUser();
+    if (!user) return;
+    var nextEmail = document.getElementById('set-email').value.trim() || user.email;
+    var maskedPhone = (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay() : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX'));
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      window.UyaApi.updateProfile({ email: nextEmail })
+        .then(function () { return window.UyaPlatform.syncUserFromApi(); })
+        .then(function () {
+          showNotification(__('profile.toast_contact_saved'), 'success');
+        })
+        .catch(function () {
+          showNotification(__('notifications.register_email_taken'), 'error');
+        });
+      return;
+    }
+    if (typeof window.tryUpdateRegisteredUserEmail === 'function') {
+      var er = window.tryUpdateRegisteredUserEmail(user, nextEmail);
+      if (!er.ok) {
+        showNotification(__(er.key || 'notifications.register_email_taken'), "error");
+        return;
+      }
+    } else {
+      user.email = nextEmail;
+    }
+    user.phone = maskedPhone;
+    localStorage.setItem('kv_user', JSON.stringify(user));
+    if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+    showNotification(__('profile.toast_contact_saved'), "success");
+  }
+
+  function changePassword() {
+    var user = getCurrentUser();
+    if (!user) return;
+    var oldPass = document.getElementById('set-oldpass').value;
+    var newPass = document.getElementById('set-newpass').value;
+    var newPass2 = document.getElementById('set-newpass2').value;
+    if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+      if (newPass.length < 8 || newPass !== newPass2) {
+        showNotification(__('profile.toast_pass_mismatch'), 'error');
+        return;
+      }
+      window.UyaApi.changePassword(oldPass, newPass)
+        .then(function () {
+          showNotification(__('profile.toast_pass_changed'), 'success');
+          document.getElementById('set-oldpass').value = '';
+          document.getElementById('set-newpass').value = '';
+          document.getElementById('set-newpass2').value = '';
+        })
+        .catch(function () {
+          showNotification(__('profile.toast_wrong_pass'), 'error');
+        });
+      return;
+    }
+    if (oldPass !== user.password) {
+      showNotification(__('profile.toast_wrong_pass'), "error");
+      return;
+    }
+    if (newPass.length < 8) {
+      showNotification(__('profile.toast_pass_short'), "error");
+      return;
+    }
+    if (newPass !== newPass2) {
+      showNotification(__('profile.toast_pass_mismatch'), "error");
+      return;
+    }
+    user.password = newPass;
+    localStorage.setItem('kv_user', JSON.stringify(user));
+    if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+    showNotification(__('profile.toast_pass_changed'), "success");
+    document.getElementById('set-oldpass').value = '';
+    document.getElementById('set-newpass').value = '';
+    document.getElementById('set-newpass2').value = '';
+  }
+
+  function deleteAccount() {
+    var user = getCurrentUser();
+    if (!user) return;
+    var currentStep = 1;
+    var selectedMethod = null;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'delete-overlay';
+    overlay.innerHTML =
+      '<div class="delete-modal">' +
+      '<div class="delete-steps"><span class="delete-step-dot active" data-s="1"></span><span class="delete-step-dot" data-s="2"></span><span class="delete-step-dot" data-s="3"></span></div>' +
+
+      // === STEP 1: Warning + method selection ===
+      '<div class="delete-step" id="del-step-1">' +
+      '<div class="delete-modal-header">' +
+      '<div class="delete-modal-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>' +
+      '<h2>' + __('profile.del_title') + '</h2>' +
+      '<p>' + __('profile.del_subtitle') + '</p></div>' +
+      '<div class="delete-modal-body">' +
+      '<div class="delete-warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><p>' + __('profile.del_summary_html').replace('{listings}', String(user.listings ? user.listings.length : 0)).replace('{saved}', String(user.saved ? user.saved.length : 0)) + '</p></div>' +
+      '<span class="verify-label">' + __('profile.del_choose_method') + '</span>' +
+      '<div class="verify-methods">' +
+      '<div class="verify-method" data-method="email" onclick="selectVerifyMethod(this)">' +
+      '<div class="verify-method-icon email"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>' +
+      '<div class="verify-method-info"><div class="verify-method-title">' + __('profile.del_m_email_t') + '</div><div class="verify-method-desc">' + __('profile.del_m_email_d') + '</div></div>' +
+      '<div class="vm-check"></div></div>' +
+
+      '<div class="verify-method" data-method="phone" onclick="selectVerifyMethod(this)">' +
+      '<div class="verify-method-icon phone"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>' +
+      '<div class="verify-method-info"><div class="verify-method-title">' + __('profile.del_m_phone_t') + '</div><div class="verify-method-desc">' + __('profile.del_m_phone_d').replace('{phone}', (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay(user.phone) : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX'))) + '</div></div>' +
+      '<div class="vm-check"></div></div>' +
+
+      '<div class="verify-method" data-method="telegram" onclick="selectVerifyMethod(this)">' +
+      '<div class="verify-method-icon telegram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#26A5E4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm5.654 8.166c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>' +
+      '<div class="verify-method-info"><div class="verify-method-title">' + __('profile.del_m_tg_t') + '</div><div class="verify-method-desc">' + __('profile.del_m_tg_d') + '</div></div>' +
+      '<div class="vm-check"></div></div>' +
+
+      '<div class="verify-method" data-method="google" onclick="selectVerifyMethod(this)">' +
+      '<div class="verify-method-icon google"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>' +
+      '<div class="verify-method-info"><div class="verify-method-title">' + __('profile.del_m_google_t') + '</div><div class="verify-method-desc">' + __('profile.del_m_google_d') + '</div></div>' +
+      '<div class="vm-check"></div></div>' +
+      '</div></div>' +
+      '<div class="delete-modal-footer">' +
+      '<button class="btn btn-outline" onclick="closeDeleteModal()">' + __('profile.del_cancel') + '</button>' +
+      '<button class="btn btn-danger" id="del-next-1" disabled onclick="goDeleteStep(2)">' + __('profile.del_continue') + '</button>' +
+      '</div></div>' +
+
+      // === STEP 2: Verification form ===
+      '<div class="delete-step" id="del-step-2" style="display:none;">' +
+      '<div class="delete-modal-header">' +
+      '<div class="delete-modal-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>' +
+      '<h2>' + __('profile.del_step2_title') + '</h2>' +
+      '<p id="del-verify-desc"></p></div>' +
+      '<div class="delete-modal-body">' +
+
+      '<div class="verify-form" id="vf-email">' +
+      '<div class="form-group"><label>' + __('profile.del_email_label') + '</label><input type="email" class="form-input" id="del-email" value="' + user.email + '" readonly style="opacity:.7;"></div>' +
+      '<div class="form-group"><label>' + __('profile.del_pass_label') + '</label><input type="password" class="form-input" id="del-password" placeholder="' + __('profile.del_pass_ph') + '"></div></div>' +
+
+      '<div class="verify-form" id="vf-phone">' +
+      '<div class="form-group"><label>' + __('profile.del_phone_label') + '</label><input type="text" class="form-input" value="' + (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay(user.phone) : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX')) + '" readonly style="opacity:.7;"></div>' +
+      '<div class="form-group"><label>' + __('profile.del_sms_label') + '</label><div style="display:flex;gap:8px;"><input type="text" class="form-input" id="del-sms" placeholder="' + __('profile.del_sms_ph') + '" maxlength="6" style="flex:1;letter-spacing:4px;text-align:center;font-weight:700;"><button class="btn btn-outline" onclick="sendDeleteSMS(this)" style="white-space:nowrap;flex-shrink:0;">' + __('profile.del_send_code_btn') + '</button></div></div></div>' +
+
+      '<div class="verify-form" id="vf-telegram">' +
+      '<div style="text-align:center;padding:8px 0;">' +
+      '<div style="width:56px;height:56px;border-radius:50%;background:rgba(38,165,228,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#26A5E4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm5.654 8.166c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>' +
+      '<p style="font-size:14px;font-weight:600;margin-bottom:4px;">' + __('profile.del_tg_p1') + '</p>' +
+      '<p style="font-size:13px;color:var(--muted-fg);margin-bottom:16px;">' + __('profile.del_tg_p2') + '</p></div>' +
+      '<div class="form-group"><label>' + __('profile.del_tg_code_label') + '</label><input type="text" class="form-input" id="del-tg-code" placeholder="' + __('profile.del_sms_ph') + '" maxlength="6" style="letter-spacing:4px;text-align:center;font-weight:700;"></div></div>' +
+
+      '<div class="verify-form" id="vf-google">' +
+      '<div style="text-align:center;padding:8px 0;">' +
+      '<div style="width:56px;height:56px;border-radius:50%;background:rgba(234,67,53,.06);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>' +
+      '<p style="font-size:14px;font-weight:600;margin-bottom:4px;">' + __('profile.del_google_p1') + '</p>' +
+      '<p style="font-size:13px;color:var(--muted-fg);margin-bottom:16px;">' + __('profile.del_google_p2') + '</p>' +
+      '<button class="btn btn-outline" onclick="simulateGoogleVerify()" style="gap:8px;margin:0 auto;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> ' + __('profile.del_google_btn') + '</button></div></div>' +
+
+      '</div>' +
+      '<div class="delete-modal-footer">' +
+      '<button class="btn btn-outline" onclick="goDeleteStep(1)">' + __('profile.del_back') + '</button>' +
+      '<button class="btn btn-danger" id="del-verify-btn" onclick="verifyAndNext()">' + __('profile.del_confirm_btn') + '</button>' +
+      '</div></div>' +
+
+      // === STEP 3: Final confirmation ===
+      '<div class="delete-step" id="del-step-3" style="display:none;">' +
+      '<div class="delete-modal-header">' +
+      '<div class="delete-modal-icon" style="background:rgba(239,68,68,.15);"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></div>' +
+      '<h2>' + __('profile.del_step3_title') + '</h2>' +
+      '<p>' + __('profile.del_step3_desc') + '</p></div>' +
+      '<div class="delete-modal-body">' +
+      '<div class="delete-confirm-text">' + __('profile.del_token_intro') + ': <code>' + __('profile.del_token_value') + '</code></div>' +
+      '<div class="form-group"><input type="text" class="form-input" id="del-confirm-input" placeholder="' + __('profile.del_token_value') + '" oninput="checkDeleteConfirm()" style="text-align:center;font-weight:600;letter-spacing:1px;"></div>' +
+      '<div class="delete-warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><p>' + __('profile.del_warning_html').replace('{fullname}', user.name + ' ' + user.surname) + '</p></div>' +
+      '</div>' +
+      '<div class="delete-modal-footer">' +
+      '<button class="btn btn-outline" onclick="goDeleteStep(2)">' + __('profile.del_back') + '</button>' +
+      '<button class="btn btn-danger" id="del-final-btn" disabled onclick="executeDeleteAccount()">' + __('profile.del_execute_btn') + '</button>' +
+      '</div></div>' +
+
+      '</div>';
+
+    document.body.appendChild(overlay);
+    requestAnimationFrame(function() { overlay.classList.add('open'); });
+  }
+
+  // Method selection
+  window.selectVerifyMethod = function(el) {
+    document.querySelectorAll('.verify-method').forEach(function(m) { m.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('del-next-1').disabled = false;
+  };
+
+  // Step navigation
+  window.goDeleteStep = function(step) {
+    document.querySelectorAll('.delete-step').forEach(function(s) { s.style.display = 'none'; });
+    document.getElementById('del-step-' + step).style.display = '';
+
+    // Update step dots
+    document.querySelectorAll('.delete-step-dot').forEach(function(d, i) {
+      d.classList.remove('active', 'done');
+      if (i + 1 < step) d.classList.add('done');
+      if (i + 1 === step) d.classList.add('active');
+    });
+
+    if (step === 2) {
+      var method = document.querySelector('.verify-method.selected');
+      if (!method) return;
+      var m = method.getAttribute('data-method');
+      document.querySelectorAll('.verify-form').forEach(function(f) { f.classList.remove('active'); });
+      document.getElementById('vf-' + m).classList.add('active');
+
+      var descs = {
+        email: __('profile.del_desc_email'),
+        phone: __('profile.del_desc_phone'),
+        telegram: __('profile.del_desc_tg'),
+        google: __('profile.del_desc_google')
+      };
+      document.getElementById('del-verify-desc').textContent = descs[m] || '';
+    }
+  };
+
+  // Close modal
+  window.closeDeleteModal = function() {
+    var ov = document.querySelector('.delete-overlay');
+    if (ov) { ov.classList.remove('open'); setTimeout(function() { ov.remove(); }, 300); }
+  };
+
+  // SMS send simulation
+  window.sendDeleteSMS = function(btn) {
+    btn.disabled = true;
+    btn.textContent = __('profile.del_sent_btn');
+    setTimeout(function() {
+      btn.textContent = '60s';
+      var sec = 60;
+      var timer = setInterval(function() {
+        sec--;
+        btn.textContent = sec + 's';
+        if (sec <= 0) { clearInterval(timer); btn.textContent = __('profile.del_resend_btn'); btn.disabled = false; }
+      }, 1000);
+    }, 1000);
+    showNotification(__('profile.del_sms_sent_toast').replace('{phone}', (typeof maskPhoneDisplay === 'function' ? maskPhoneDisplay(getCurrentUser().phone) : (window.UYA_PHONE_MASK || '+998 XX XXX XX XX'))), "success");
+  };
+
+  // Google simulation
+  window.simulateGoogleVerify = function() {
+    showNotification(__('profile.del_google_verified_toast'), "success");
+    document.getElementById('vf-google').innerHTML = '<div style="text-align:center;padding:16px 0;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg><p style="font-size:14px;font-weight:600;color:var(--success);margin-top:12px;">' + __('profile.del_google_done') + '</p></div>';
+  };
+
+  // Verify and go to step 3
+  window.verifyAndNext = function() {
+    var method = document.querySelector('.verify-method.selected');
+    if (!method) return;
+    var m = method.getAttribute('data-method');
+    var user = getCurrentUser();
+
+    if (m === 'email') {
+      var pass = document.getElementById('del-password').value;
+      if (!pass) { showNotification(__('profile.del_err_enter_pass'), "error"); return; }
+      if (pass !== user.password) { showNotification(__('profile.del_err_wrong_pass'), "error"); return; }
+    } else if (m === 'phone') {
+      var sms = document.getElementById('del-sms').value;
+      if (!sms || sms.length < 6) { showNotification(__('profile.del_err_enter_sms'), "error"); return; }
+    } else if (m === 'telegram') {
+      var code = document.getElementById('del-tg-code').value;
+      if (!code || code.length < 6) { showNotification(__('profile.del_err_enter_code'), "error"); return; }
+    }
+    // Google already verified inline
+
+    goDeleteStep(3);
+  };
+
+  // Check final confirmation text
+  window.checkDeleteConfirm = function() {
+    var val = document.getElementById('del-confirm-input').value.trim().toUpperCase();
+    document.getElementById('del-final-btn').disabled = (val !== __('profile.del_token_value').toUpperCase());
+  };
+
+  // Execute deletion
+  window.executeDeleteAccount = function() {
+    var btn = document.getElementById('del-final-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> ' + __('profile.del_deleting');
+
+    setTimeout(function() {
+      var uDel = getCurrentUser();
+      if (uDel && uDel.accountKey && typeof window.removeRegisteredAccount === 'function') {
+        window.removeRegisteredAccount(uDel.accountKey);
+      }
+      localStorage.removeItem('kv_logged_in');
+      localStorage.removeItem('kv_user');
+      closeDeleteModal();
+      showNotification(__('profile.account_deleted'), "success");
+      setTimeout(function() { window.location.href = 'index.html'; }, 1500);
+    }, 2000);
+  };
+
+  // === DELETE LISTING FROM PROFILE ===
+  window.deleteListingFromProfile = function(id) {
+    showConfirmModal({
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
+      iconBg: 'rgba(239,68,68,.1)',
+      iconColor: 'var(--destructive)',
+      title: __('listing.del_title'),
+      text: __('listing.del_body'),
+      confirmText: __('listing.del_confirm'),
+      confirmClass: "btn-danger",
+      cancelText: __('listing.cancel'),
+      onConfirm: function() {
+        function done() {
+          showNotification(__('listing.deleted_ok'), 'success');
+          setTimeout(function () { location.reload(); }, 1000);
+        }
+        if (window.UyaPlatform && window.UyaPlatform.useApi()) {
+          window.UyaApi.deleteListing(id).then(done).catch(function () {
+            showNotification(__('listing.del_body'), 'error');
+          });
+          return;
+        }
+        var user = getCurrentUser();
+        if (user && user.listings) {
+          user.listings = user.listings.filter(function (l) { return l.id !== id; });
+          localStorage.setItem('kv_user', JSON.stringify(user));
+          if (typeof window.persistRegisteredAccountUser === 'function') window.persistRegisteredAccountUser(user);
+        }
+        done();
+      }
+    });
+  };
+
+  // === DEVICE SESSION MANAGEMENT ===
+  window.endSession = function(id, btn) {
+    var card = btn.closest('.device-card');
+    card.style.opacity = '0.5';
+    card.style.pointerEvents = 'none';
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+    setTimeout(function() {
+      card.style.transition = 'all .3s';
+      card.style.maxHeight = '0';
+      card.style.padding = '0 20px';
+      card.style.margin = '0';
+      card.style.overflow = 'hidden';
+      card.style.opacity = '0';
+      card.style.borderWidth = '0';
+      setTimeout(function() { card.remove(); }, 300);
+      showNotification(__('profile.session_ended'), "success");
+    }, 800);
+  };
+
+  window.endAllSessions = function() {
+    showConfirmModal({
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+      iconBg: 'rgba(239,68,68,.1)',
+      iconColor: 'var(--destructive)',
+      title: __('profile.confirm_sessions_title'),
+      text: __('profile.confirm_sessions_body'),
+      confirmText: __('profile.end_all'),
+      confirmClass: "btn-danger",
+      cancelText: __('listing.cancel'),
+      onConfirm: function() {
+        var cards = document.querySelectorAll('.device-card:not(.current)');
+        cards.forEach(function(card, i) {
+          setTimeout(function() {
+            card.style.transition = 'all .3s';
+            card.style.maxHeight = '0';
+            card.style.padding = '0 20px';
+            card.style.margin = '0';
+            card.style.overflow = 'hidden';
+            card.style.opacity = '0';
+            card.style.borderWidth = '0';
+            setTimeout(function() { card.remove(); }, 300);
+          }, i * 150);
+        });
+        showNotification(__('profile.all_sessions_ended'), "success");
+      }
+    });
+  };
+
+  // === CUSTOM CONFIRM MODAL ===
+  window.showConfirmModal = function(opts) {
+    var existing = document.querySelector('.confirm-overlay');
+    if (existing) existing.remove();
+
+    var ov = document.createElement('div');
+    ov.className = 'confirm-overlay';
+    ov.innerHTML =
+      '<div class="confirm-modal">' +
+      '<div class="confirm-modal-icon" style="background:' + (opts.iconBg || 'var(--primary-light)') + ';color:' + (opts.iconColor || 'var(--primary)') + ';">' + opts.icon + '</div>' +
+      '<h3>' + opts.title + '</h3>' +
+      '<p>' + opts.text + '</p>' +
+      '<div class="confirm-modal-actions">' +
+      '<button class="btn btn-outline" id="confirm-cancel">' + (opts.cancelText || __('listing.cancel')) + '</button>' +
+      '<button class="btn ' + (opts.confirmClass || 'btn-primary') + '" id="confirm-ok">' + (opts.confirmText || __('auth.confirm')) + '</button>' +
+      '</div></div>';
+
+    document.body.appendChild(ov);
+    requestAnimationFrame(function() { ov.classList.add('open'); });
+
+    ov.querySelector('#confirm-cancel').onclick = function() {
+      ov.classList.remove('open');
+      setTimeout(function() { ov.remove(); }, 300);
+    };
+    ov.querySelector('#confirm-ok').onclick = function() {
+      ov.classList.remove('open');
+      setTimeout(function() { ov.remove(); }, 300);
+      if (opts.onConfirm) opts.onConfirm();
+    };
+    ov.addEventListener('click', function(e) {
+      if (e.target === ov) {
+        ov.classList.remove('open');
+        setTimeout(function() { ov.remove(); }, 300);
+      }
+    });
+  };
+  </script>
+</body>
+</html>
